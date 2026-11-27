@@ -1,0 +1,26 @@
+{
+  "name": "hanread-skill",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "mcp": "node mcp-server.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "zod": "^3.22.4"
+  },
+  "files": [
+    "SKILL.md",
+    "core.mjs",
+    "model-connection.mjs",
+    "loanwords.js",
+    "mcp-server.mjs",
+    "scripts/",
+    "academic-lexicon.js",
+    "grammar-hints.js",
+    "references/",
+    "agents/",
+    "examples/"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "韩读 · 韩语精读"
+  short_description: "用本机模型翻译韩语论文选文、解释长句与术语，并标注英语音译来源"
+  default_prompt: "使用 $hanread-skill 翻译这段韩语论文，保留否定和推测语气，并解释其中的长句与术语。"

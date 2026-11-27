@@ -1,0 +1,5 @@
+// Conservative adjacent object + action patterns, backed by known noun meanings.
+import {lookupAcademic} from './academic-lexicon.js';
+import {lookupLoanword} from './loanwords.js';
+const verbs={수정:'修改',검증:'验证',분석:'分析',개발:'开发',탐색:'探索',평가:'评价',점검:'检查',사용:'使用',비교:'比较',확인:'确认'};
+export function objectHints(text,glossary=[]){const tokens=String(text).split(/\s+/),out=[];for(let i=0;i<tokens.length-1&&out.length<6;i++){const word=tokens[i].replace(/^[^\p{L}]+|[^\p{L}]+$/gu,''),object=word.match(/^(.+)(을|를)$/u),verb=tokens[i+1].match(/^(수정|검증|분석|개발|탐색|평가|점검|사용|비교|확인)(?:하|해|했|할|한|합)/u);if(!object||!verb)continue;const meaning=glossary.find(t=>t.korean===object[1])?.chinese||lookupLoanword(object[1])?.meaning||lookupAcademic(object[1])?.meaning;if(!meaning)continue;const senses=meaning.split(/[；;]/);out.push(word+'是'+tokens[i+1]+'的宾语，'+(senses.length===1?'意为“'+verbs[verb[1]]+meaning+'”':'参考译法为“'+senses.map(sense=>verbs[verb[1]]+sense).join('／')+'”（按context选义）')+'，不可误译成根据该对象做其他动作。');}return out;}
